@@ -1,0 +1,218 @@
+/* Dark mode : s'active quand la checkbox dans Settings est cochée. */
+
+:root:not(.dark-mode) {
+    color-scheme: light;
+}
+:root.dark-mode {
+    color-scheme: dark;
+    --bg: #111820;
+    --text: #c4d1d5;
+    --text-h: #edf5f5;
+    --border: #35444b;
+    --code-bg: #1b2931;
+    --dark-surface: #1b252d;
+    --dark-surface-light: #26343d;
+    --dark-input: #202e36;
+    --dark-text: #e7f0f0;
+    --dark-secondary: #b0c0c5;
+    --dark-border: #455760;
+    --dark-hover: #2d4049;
+    --dark-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+:root.dark-mode body,
+:root.dark-mode #root,
+:root.dark-mode .app-container,
+:root.dark-mode .main-content,
+:root.dark-mode .register-page,
+:root.dark-mode .login-page {
+    background-color: var(--bg);
+    color: var(--dark-text);
+}
+
+/* Sidebar et page principale */
+:root.dark-mode .sidebar {
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+:root.dark-mode .sidebar-settings-button {
+    background-color: var(--dark-surface-light);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+:root.dark-mode .sidebar-settings-button:hover {
+    background-color: var(--dark-hover);
+}
+
+:root.dark-mode .blockbottomsidebar {
+    border-top: 1px solid var(--dark-border);
+    box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.2);
+}
+
+:root.dark-mode .logoutButton {
+    color: var(--dark-secondary) !important;
+}
+
+:root.dark-mode .main-content h1,
+:root.dark-mode .primaryparttodo h2 {
+    color: var(--dark-text);
+}
+
+:root.dark-mode .todolist li {
+    background-color: var(--dark-surface);
+    box-shadow: var(--dark-shadow);
+}
+
+:root.dark-mode .todolist li:hover {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+:root.dark-mode .primaryparttodo {
+    background-color: var(--dark-surface);
+}
+
+:root.dark-mode .primaryparttodo p {
+    color: var(--dark-secondary);
+}
+
+:root.dark-mode .secondaryparttodo {
+    background-color: var(--dark-surface-light);
+}
+
+/* Menu de paramètres */
+:root.dark-mode .container-menu {
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+    box-shadow: var(--dark-shadow);
+}
+
+:root.dark-mode .gauche-menusetting {
+    background-color: var(--dark-surface-light);
+    border-right-color: var(--dark-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+:root.dark-mode .droite-menusetting {
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+:root.dark-mode .liste-sidebar li {
+    color: var(--dark-secondary);
+}
+
+:root.dark-mode .liste-sidebar li:hover,
+:root.dark-mode .liste-sidebar li.active {
+    background-color: var(--dark-hover);
+    color: var(--dark-text);
+}
+
+:root.dark-mode .linestyle {
+    background-color: var(--dark-border);
+}
+
+:root.dark-mode .accountdelete,
+:root.dark-mode .darkmode {
+    background-color: var(--dark-surface-light);
+    color: var(--dark-text);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.25);
+}
+
+:root.dark-mode .btn-delete-account:hover {
+    background-color: var(--dark-surface);
+}
+
+/* Fenêtres Create Todo et Update Todo */
+:root.dark-mode .form-update {
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+    box-shadow: var(--dark-shadow);
+}
+
+:root.dark-mode .form-update .MuiOutlinedInput-root,
+:root.dark-mode .todocreationform .MuiOutlinedInput-root,
+:root.dark-mode .formregister .secondarypart .MuiOutlinedInput-root {
+    background-color: var(--dark-input);
+    color: var(--dark-text);
+}
+
+:root.dark-mode .form-update .MuiOutlinedInput-root.Mui-focused,
+:root.dark-mode .todocreationform .MuiOutlinedInput-root.Mui-focused,
+:root.dark-mode .formregister .secondarypart .MuiOutlinedInput-root.Mui-focused {
+    background-color: var(--dark-surface-light);
+    box-shadow: 0 0 0 4px rgba(19, 184, 166, 0.13);
+}
+
+:root.dark-mode .form-update .MuiOutlinedInput-notchedOutline,
+:root.dark-mode .todocreationform .MuiOutlinedInput-notchedOutline,
+:root.dark-mode .formregister .secondarypart .MuiOutlinedInput-notchedOutline {
+    border-color: var(--dark-border);
+}
+
+:root.dark-mode .form-update .MuiInputBase-input,
+:root.dark-mode .todocreationform .MuiInputBase-input,
+:root.dark-mode .formregister .secondarypart .MuiInputBase-input {
+    color: var(--dark-text);
+}
+
+:root.dark-mode .form-update .MuiInputLabel-root,
+:root.dark-mode .todocreationform .MuiInputLabel-root,
+:root.dark-mode .formregister .secondarypart .MuiInputLabel-root {
+    color: var(--dark-secondary);
+}
+
+:root.dark-mode .form-update .MuiInputLabel-root.Mui-focused,
+:root.dark-mode .todocreationform .MuiInputLabel-root.Mui-focused,
+:root.dark-mode .formregister .secondarypart .MuiInputLabel-root.Mui-focused {
+    color: #51d9c6;
+}
+
+:root.dark-mode .form-update .MuiSelect-icon,
+:root.dark-mode .todocreationform .MuiSelect-icon,
+:root.dark-mode .formregister .MuiSelect-icon {
+    color: var(--dark-secondary);
+}
+
+/* La liste déroulante MUI apparaît en dehors de la fenêtre du formulaire. */
+:root.dark-mode .MuiMenu-paper,
+:root.dark-mode .MuiPopover-paper {
+    background-color: var(--dark-surface-light);
+    color: var(--dark-text);
+}
+
+:root.dark-mode .MuiMenuItem-root {
+    color: var(--dark-text);
+}
+
+:root.dark-mode .MuiMenuItem-root:hover,
+:root.dark-mode .MuiMenuItem-root.Mui-selected {
+    background-color: var(--dark-hover);
+}
+
+/* Connexion et inscription */
+:root.dark-mode .formregister .secondarypart {
+    background-color: var(--dark-surface);
+    color: var(--dark-text);
+    box-shadow: var(--dark-shadow);
+}
+
+:root.dark-mode .formregister .alreadyacctext {
+    color: var(--dark-secondary);
+}
+
+:root.dark-mode .formregister .boxtext a {
+    color: #51d9c6;
+}
+
+/* Dates : garde le petit calendrier et les champs natifs lisibles. */
+:root.dark-mode input[type="datetime-local"],
+:root.dark-mode input[type="date"] {
+    color-scheme: dark;
+}
+
+:root.dark-mode .MuiInputBase-input::placeholder {
+    color: var(--dark-secondary);
+}

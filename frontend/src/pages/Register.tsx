@@ -1,9 +1,9 @@
-import Register from "../components/RegisterForm";
+import Signup from "../components/RegisterForm";
 
-export default function Gallery() {
+export default function Register() {
     return (
         <>
-        <Register />
+        <Signup />
         </>
     );
 }

@@ -1,0 +1,180 @@
+.formregister {
+    width: 1200px;
+    max-width: 95vw;
+    height: 600px;
+    display: flex;
+    flex-direction: row;
+}
+
+.formregister .primarypart {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    background-color: #13B8A6;
+    align-items: center;
+    justify-content: center;
+}
+
+.formregister .primarypart img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    animation: topandbootom 3s ease-in-out infinite;
+}
+
+.formregister .secondarypart {
+    flex: 1;
+    min-width: 0;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.formregister .secondarypart > label {
+    width: 85%;
+    max-width: 400px;
+}
+
+.formregister .secondarypart .nameandfirst {
+    display: flex;
+    gap: 20px;
+    width: 85%;
+    max-width: 400px;
+}
+
+.formregister .secondarypart .nameandfirst label {
+    flex: 1;
+    min-width: 0;
+}
+
+.formregister .secondarypart .MuiTextField-root {
+    width: 100%;
+}
+
+.formregister .alreadyacctext {
+    font-size: 13px;
+    color: black;
+}
+
+.formregister .boxtext {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.formregister .boxtext a {
+    font-size: 13px;
+    margin-left: 5px;
+    color: #13B8A6;
+    transition: 0.3s;
+}
+
+.formregister .boxtext a:hover {
+    margin-bottom: 10px;
+}
+
+.formregister .btnsendregistration {
+    width: 85%;
+    max-width: 450px;
+    height: 50px;
+    background-color: #13B8A6;
+    border-radius: 10px;
+    padding: 0;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    color: white;
+    margin-top: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.178);
+    transition: 0.4s;
+}
+
+.formregister .btnsendregistration:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.349);
+}
+
+.formregister .secondarypart .MuiOutlinedInput-root {
+    background-color: #f5f9f8;
+    border-radius: 12px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.formregister .secondarypart .MuiOutlinedInput-notchedOutline {
+    border-color: #c9d4d2;
+    transition: border-color 0.2s;
+}
+
+.formregister .secondarypart .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #16b3a3;
+}
+
+.formregister .secondarypart .MuiOutlinedInput-root.Mui-focused {
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(22, 179, 163, 0.12);
+}
+
+.formregister .secondarypart .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #16b3a3;
+    border-width: 2px;
+}
+
+.formregister .secondarypart .MuiInputBase-input {
+    color: #243e38;
+    font-size: 16px;
+    padding: 18px 16px;
+}
+
+.formregister .secondarypart .MuiInputLabel-root {
+    color: #637872;
+}
+
+.formregister .secondarypart .MuiInputLabel-root.Mui-focused {
+    color: #087f73;
+}
+
+@keyframes topandbootom {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(20px); }
+    100% { transform: translateY(0); }
+}
+
+@media (max-width: 750px) {
+    .formregister {
+        height: auto;
+        flex-direction: column;
+    }
+
+    .formregister .primarypart {
+        min-height: 220px;
+    }
+
+    .formregister .primarypart img {
+        max-height: 210px;
+    }
+
+    .formregister .secondarypart {
+        min-height: 350px;
+        padding: 25px 0;
+        gap: 25px;
+    }
+}
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #108b7dfd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.textincorrect {
+    font-size: 13px;
+    text-decoration: underline;
+    color: red;
+}

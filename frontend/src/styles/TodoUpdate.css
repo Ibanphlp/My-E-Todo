@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.update-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-color: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.form-update {
+    width: 500px;
+    height: 600px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    padding: 20px;
+    overflow-y: auto;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.342);
+}
+
+#input-update {
+    width: 350px;
+}
+
+.form-update .MuiOutlinedInput-root {
+    width: 350px;
+    background-color: #f5f9f8;
+    border-radius: 12px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.form-update .MuiOutlinedInput-notchedOutline {
+    border-color: #5ca099;
+    transition: border-color 0.2s;
+}
+
+.form-update .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #16b3a3;
+}
+
+.form-update .MuiOutlinedInput-root.Mui-focused {
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(22, 179, 163, 0.12);
+}
+
+.form-update .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #16b3a3;
+    border-width: 2px;
+}
+
+.form-update .MuiInputBase-input {
+    color: #243e38;
+    font-size: 16px;
+    padding: 18px 16px;
+}
+
+.form-update .MuiInputLabel-root {
+    color: #637872;
+}
+
+.form-update .MuiInputLabel-root.Mui-focused {
+    color: #087f73;
+}
+
+.update-button {
+    width: calc(100% - 90px);
+    margin: 12px;
+    padding: 12px 10px;
+
+    background-color: #13B8A6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 0 #0E9486,
+        0 5px 8px rgba(0, 0, 0, 0.12);
+
+    transition: 0.15s ease;
+}
+
+.update-button:hover {
+    background-color: #10A897;
+
+    box-shadow:
+        0 3px 0 #08776F,
+        0 6px 12px rgba(19, 184, 166, 0.25);
+}
+
+.update-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #08776F;
+}
+
+@media (max-width: 450px) {
+    #input-update,
+    .form-update .MuiOutlinedInput-root {
+        width: calc(100vw - 100px);
+    }
+}
