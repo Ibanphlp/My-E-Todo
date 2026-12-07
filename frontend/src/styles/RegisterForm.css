@@ -1,0 +1,26 @@
+.formregister {
+    width: 1500px;
+    height: 700px;
+    background-color: rgba(247, 0, 0, 0.212);
+    display: flex;
+    border-radius: 5px;
+}
+
+.primarypart {
+    flex: 1;
+}
+
+.secondarypart {
+    flex: 1;
+    background-color: aqua;
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: space-evenly;
+    align-items: flex-start;
+    align-content: center;
+
+    gap: 20px;
+    padding: 20px;
+    column-gap: 30px;
+}

@@ -1,0 +1,154 @@
+
+
+// ---------------------------------------------------------------------------
+// USERS (protected routes)
+// ---------------------------------------------------------------------------
+
+// Get the logged-in user's infos
+app.get("/user", auth, async (_req: Request, res: Response) => {
+    // TODO: the user id comes from the token (set by the auth middleware)
+    const user = await getUser(/* logged-in user id */);
+    if (user === undefined) {
+        res.status(404).json({ msg: "Not found" });
+        return;
+    }
+
+    res.status(200).json(user);
+});
+
+// Get all the logged-in user's todos
+app.get("/user/todos", auth, async (_req: Request, res: Response) => {
+    res.status(200).json(await getTodosUser(/* logged-in user id */));
+});
+
+// Update a user by its id
+app.put("/users/:id", auth, async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+    const body: unknown = req.body;
+
+    if (Number.isNaN(id) || !isValidUserBody(body)) {
+        res.status(400).json({ msg: "Bad parameter" });
+        return;
+    }
+
+    // TODO: 403 { msg: "Forbidden" } if id !== logged-in user id
+
+    const updated = await updateUserById(id, body.email, body.password, body.firstname, body.name);
+    if (updated === undefined) {
+        res.status(404).json({ msg: "Not found" });
+        return;
+    }
+
+    res.status(200).json(updated);
+});
+
+// Delete a user by its id
+app.delete("/users/:id", auth, async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+
+    if (Number.isNaN(id)) {
+        res.status(400).json({ msg: "Bad parameter" });
+        return;
+    }
+
+    // TODO: 403 { msg: "Forbidden" } if id !== logged-in user id
+
+    const deleted = await deleteUserById(id);
+    if (!deleted) {
+        res.status(404).json({ msg: "Not found" });
+        return;
+    }
+
+    res.status(200).json({ msg: `Successfully deleted record number: ${id}` });
+});
+
+// ---------------------------------------------------------------------------
+// TODOS (protected routes)
+// ---------------------------------------------------------------------------
+
+// Get all the todos
+app.get("/todos", auth, async (_req: Request, res: Response) => {
+    res.status(200).json(await getTodos());
+});
+
+// Get a todo by its id
+app.get("/todos/:id", auth, async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+
+    if (Number.isNaN(id)) {
+        res.status(400).json({ msg: "Bad parameter" });
+        return;
+    }
+
+    const todo = await getTodoById(id);
+    if (todo === undefined) {
+        res.status(404).json({ msg: "Not found" });
+        return;
+    }
+
+    res.status(200).json(todo);
+});
+
+// Create a todo
+app.post("/todos", auth, async (req: Request, res: Response) => {
+    const body: unknown = req.body;
+
+    if (!isValidTodoBody(body)) {
+        res.status(400).json({ msg: "Bad parameter" });
+        return;
+    }
+
+    // TODO: user_id is optional in the body; if given, it must match the logged-in user (else 403)
+
+    const created = await createTodo(body.title, body.description, body.due_time, body.status /*, logged-in user id */);
+
+    res.status(201).json(created);
+});
+
+// Update a todo by its id
+app.put("/todos/:id", auth, async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+    const body: unknown = req.body;
+
+    if (Number.isNaN(id) || !isValidTodoBody(body)) {
+        res.status(400).json({ msg: "Bad parameter" });
+        return;
+    }
+
+    // TODO: 403 { msg: "Forbidden" } if the todo does not belong to the logged-in user
+
+    const updated = await updateTodoById(id, body.title, body.description, body.due_time, body.status);
+    if (updated === undefined) {
+        res.status(404).json({ msg: "Not found" });
+        return;
+    }
+
+    res.status(200).json(updated);
+});
+
+// Delete a todo by its id
+app.delete("/todos/:id", auth, async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+
+    if (Number.isNaN(id)) {
+        res.status(400).json({ msg: "Bad parameter" });
+        return;
+    }
+
+    // TODO: 403 { msg: "Forbidden" } if the todo does not belong to the logged-in user
+
+    const deleted = await deleteTodoById(id);
+    if (!deleted) {
+        res.status(404).json({ msg: "Not found" });
+        return;
+    }
+
+    res.status(200).json({ msg: `Successfully deleted record number: ${id}` });
+});
+
+// ---------------------------------------------------------------------------
+// FALLBACKS (must stay after all the routes)
+// ---------------------------------------------------------------------------
+
+app.use(notFound);
+app.use(errorHandler);
